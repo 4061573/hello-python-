@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# USERNAME ve PASSWORD bilgileriyle Linux PAM API'yi test eder
-# NOT: Bu değerleri sistemde var olan kullanıcı adı ve şifreyle değiştir
 
 USERNAME="ilknur"
 PASSWORD="1573Aynas."
