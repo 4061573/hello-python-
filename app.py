@@ -2,7 +2,7 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# Basit kullanıcı veritabanı (demo için)
+# Basic user database  (for demo )
 users = {
     "ilknur": "1234",
     "test": "abcd"
