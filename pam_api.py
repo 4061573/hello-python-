@@ -3,7 +3,7 @@ from dto import LoginRequestDTO, LoginResponseDTO
 
 app = Flask(__name__)
 
-# Basit kullanıcı veritabanı
+# Basic user database 
 system_users = {
     "ilknur": "1234",
     "testuser": "abcd"
