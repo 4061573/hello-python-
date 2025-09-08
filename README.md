@@ -1,4 +1,4 @@
-# 🔐 PAM Authentication + 🤖 LLM Inference API
+#  PAM Authentication +  LLM Inference API
 
 ## 1. Overview
 This project combines two distinct but complementary components:
@@ -32,7 +32,7 @@ hello-python-/
 
 ---
 
-## 3. 🔐 PAM REST API
+## 3.  PAM REST API
 ### Description
 A simple Flask server exposing a `/authenticate` endpoint to verify Linux system users using PAM.
 
@@ -56,7 +56,7 @@ bash deployment/run.sh
 
 ---
 
-## 4. 🤖 LLM Inference API (TinyLLaMA)
+## 4.  LLM Inference API (TinyLLaMA)
 ### Description
 A FastAPI server that loads and runs inference on a local GGUF-format TinyLLaMA model using `llama-cpp-python`.
 
