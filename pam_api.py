@@ -3,9 +3,9 @@ from dto import LoginRequestDTO, LoginResponseDTO
 
 app = Flask(__name__)
 
-# Basic user database 
+# Basic user database
 system_users = {
-    "ilknur": "1234",
+    "ilknur": "1573Aynas.",
     "testuser": "abcd"
 }
 
@@ -20,6 +20,10 @@ def login():
     else:
         res_dto = LoginResponseDTO("Invalid username or password", 401)
         return jsonify(res_dto.to_dict()), 401
+
+@app.route('/authenticate', methods=['POST'])
+def authenticate():
+    return login()
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)

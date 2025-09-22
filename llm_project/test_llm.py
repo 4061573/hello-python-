@@ -1,0 +1,7 @@
+# Simple LLM test script
+def main():
+    print("LLM project is running successfully!")
+
+if __name__ == "__main__":
+    main()
+
