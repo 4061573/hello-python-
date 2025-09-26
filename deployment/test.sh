@@ -1,15 +1,18 @@
 #!/bin/bash
 
+# Usage: ./test.sh <username> <password>
 
-USERNAME="ilknur"
-PASSWORD="1573Aynas."
+USERNAME=$1
+PASSWORD=$2
 
-echo "[INFO] Sending request to PAM REST API..."
+if [ -z "$USERNAME" ] || [ -z "$PASSWORD" ]; then
+  echo "Usage: ./test.sh <username> <password>"
+  exit 1
+fi
 
-RESPONSE=$(curl -s -X POST http://localhost:5000/api/auth \
--H "Content-Type: application/json" \
--d "{\"username\": \"$USERNAME\", \"password\": \"$PASSWORD\"}")
+echo "Testing login with username=$USERNAME password=$PASSWORD"
 
-echo "[INFO] Response from server:"
-echo "$RESPONSE"
+curl -X POST http://127.0.0.1:5000/login \
+     -H "Content-Type: application/json" \
+     -d "{\"username\":\"$USERNAME\", \"password\":\"$PASSWORD\"}"
 

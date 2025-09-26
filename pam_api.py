@@ -1,20 +1,19 @@
 from flask import Flask, request, jsonify
 from dto import LoginRequestDTO, LoginResponseDTO
+import pam
 
 app = Flask(__name__)
 
-# Basic user database
-system_users = {
-    "ilknur": "1573Aynas.",
-    "testuser": "abcd"
-}
+# PAM authentication object
+pam_auth = pam.pam()
 
 @app.route('/login', methods=['POST'])
 def login():
     data = request.get_json()
     req_dto = LoginRequestDTO(data.get('username'), data.get('password'))
 
-    if req_dto.username in system_users and system_users[req_dto.username] == req_dto.password:
+    # Use PAM to authenticate against Linux system
+    if pam_auth.authenticate(req_dto.username, req_dto.password):
         res_dto = LoginResponseDTO(f"Login successful for {req_dto.username}", 200)
         return jsonify(res_dto.to_dict()), 200
     else:
